@@ -1,18 +1,34 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
-});
+// Data types for EPIK and JET program information
+export interface ProgramRequirement {
+  category: string;
+  details: string;
+  saSpecific?: boolean;
+}
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
-});
+export interface TimelineEvent {
+  phase: string;
+  timing: string;
+  details: string;
+}
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export interface DocumentItem {
+  name: string;
+  description: string;
+  phase: 'initial' | 'post-interview' | 'final';
+  saSpecific?: boolean;
+}
+
+export interface BenefitItem {
+  category: string;
+  epik: string;
+  jet: string;
+}
+
+export interface ApplicationStep {
+  step: number;
+  title: string;
+  description: string;
+  saNote?: string;
+}
